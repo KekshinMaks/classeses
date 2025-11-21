@@ -23,6 +23,14 @@ public class Bicycle extends Transport {
         System.out.println("Велосипед с " + gearCount + " передачами движется со скоростью " + getSpeed() + " км/ч.");
     }
 
+    /**
+     * Реализация метода интерфейса VehicleInfo.
+     */
+    @Override
+    public void showInfo() {
+        System.out.println("Велосипед, год: " + DEFAULT_YEAR);
+    }
+
     // --- Getter и Setter ---
     public int getGearCount() {
         return gearCount;

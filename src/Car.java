@@ -2,15 +2,15 @@
  * Класс, представляющий автомобиль — наследник абстрактного класса Transport.
  */
 public class Car extends Transport {
-    /** Тип топлива автомобиля */
-    private String fuelType;
+    /** Тип топлива автомобиля (enum) */
+    private FuelTypeEnum fuelType;
 
     /**
      * Конструктор класса Car.
      * @param speed скорость автомобиля
-     * @param fuelType тип топлива автомобиля
+     * @param fuelType тип топлива автомобиля (enum)
      */
-    public Car(int speed, String fuelType) {
+    public Car(int speed, FuelTypeEnum fuelType) {
         super(speed);
         this.fuelType = fuelType;
     }
@@ -20,14 +20,23 @@ public class Car extends Transport {
      */
     @Override
     public void move() {
-        System.out.println("Автомобиль движется со скоростью " + getSpeed() + " км/ч на " + fuelType + ".");
+        System.out.println("Автомобиль движется со скоростью " + getSpeed() +
+                " км/ч на топливе: " + fuelType + ".");
+    }
+
+    /**
+     * Реализация метода showInfo() из интерфейса.
+     */
+    @Override
+    public void showInfo() {
+        System.out.println("Автомобиль (" + fuelType + "), год: " + DEFAULT_YEAR);
     }
 
     /**
      * Метод drive() — основное действие автомобиля.
      */
     public void drive() {
-        System.out.println("Автомобиль на " + fuelType + " начал движение.");
+        System.out.println("Автомобиль начал движение.");
     }
 
     /**
@@ -39,11 +48,11 @@ public class Car extends Transport {
     }
 
     // --- Getter и Setter ---
-    public String getFuelType() {
+    public FuelTypeEnum getFuelType() {
         return fuelType;
     }
 
-    public void setFuelType(String fuelType) {
+    public void setFuelType(FuelTypeEnum fuelType) {
         this.fuelType = fuelType;
     }
 }

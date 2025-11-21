@@ -1,7 +1,7 @@
 /**
  * Абстрактный класс, представляющий транспортное средство.
  */
-public abstract class Transport {
+public abstract class Transport implements VehicleInfo {
     /** Скорость транспортного средства (в км/ч) */
     private int speed;
 
